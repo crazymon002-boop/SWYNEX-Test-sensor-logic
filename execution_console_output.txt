@@ -1,0 +1,9 @@
+$ python firmware_sensor_tester.py
+
+Input file: practice-data.csv
+Records read: 24
+Valid records: 24
+Invalid records: 0
+ALERT records among valid samples: 13
+Rule: ALERT when value > threshold; otherwise NORMAL.
+Note: no sensor-specific physical maximums are supplied.

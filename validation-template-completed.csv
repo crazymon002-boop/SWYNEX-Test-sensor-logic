@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 supplied records pass validation,24 records read; 0 validation errors; 13 ALERT and 11 NORMAL,PASS,working_output.csv; execution_log.txt
+T02,Missing or empty input,Missing required value and zero-record file are rejected,Rejected as expected: missing/empty field 'value'; empty-file check: Input contains zero samples,PASS,validation_evidence.txt
+T03,Constraint violation,Negative value is rejected,Rejected as expected: sensor value below allowed minimum 0,PASS,validation_evidence.txt

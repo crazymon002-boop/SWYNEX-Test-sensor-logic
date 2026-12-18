@@ -1,0 +1,37 @@
+SWYNEX EMBEDDED SYSTEMS INTERNSHIP — TASK 3
+TEST SENSOR LOGIC — VALIDATION EVIDENCE
+==================================================
+
+Execution environment
+- Python: 3.13.5
+- Dependencies: Python standard library only
+- Input: practice-data.csv (supplied synthetic practice data)
+- Records supplied: 24
+- Script: firmware_sensor_tester.py
+
+TEST T01 — NORMAL INPUT
+Expected: All 24 supplied records pass structural and logical validation.
+Observed: 24 records read; 0 validation errors; 13 ALERT and 11 NORMAL.
+Result: PASS.
+Evidence: working_output.csv and execution_log.txt.
+
+TEST T02 — MISSING / EMPTY INPUT
+Expected: A required field that is blank must be rejected. An input file with zero records must also be reported.
+Observed: Rejected as expected: missing/empty field 'value'.
+Additional empty-file check: Input contains zero samples.
+Result: PASS (both conditions detected).
+Evidence: This documented synthetic test case; validation logic in firmware_sensor_tester.py.
+
+TEST T03 — OUT-OF-RANGE VALUE
+Expected: Negative sensor values are invalid and must not be processed into NORMAL/ALERT.
+Observed: sensor value below allowed minimum 0.
+Result: PASS.
+Evidence: This documented synthetic test case; validation logic in firmware_sensor_tester.py.
+
+SUMMARY
+- Test cases completed: 3
+- Passed: 3
+- Failed: 0
+- Threshold rule: value > threshold produces ALERT; otherwise NORMAL.
+- The supplied dictionary does not define physical sensor min/max limits or units. Therefore, negative values are rejected as an explicit documented assumption, while values above threshold are treated as ALERT rather than automatically invalid.
+- Missing and negative test records are synthetic test inputs; the supplied source dataset was not modified.

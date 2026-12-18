@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied practice data (24 records),"All supplied records pass required-field, sensor, status, timestamp and non-negative numeric checks.",24 records read; 0 validation errors; 13 ALERT and 11 NORMAL,PASS,working_output.csv; execution_log.txt
+T02,Missing sample value / empty input,Missing value is rejected; a file with zero samples is reported as an error.,Rejected as expected: missing/empty field 'value'; empty-file check: Input contains zero samples,PASS,validation_evidence.txt; synthetic missing-value case
+T03,Out-of-range negative sensor value,Negative sensor value is rejected and not assigned a firmware state.,Rejected as expected: sensor value below allowed minimum 0,PASS,validation_evidence.txt; synthetic negative-value case
