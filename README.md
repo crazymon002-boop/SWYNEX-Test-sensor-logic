@@ -1,0 +1,1 @@
+# SWYNEX-Test-sensor-logic
